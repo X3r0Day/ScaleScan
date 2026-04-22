@@ -1,3 +1,24 @@
+/*
+just pings a whole bunch of ips
+give it a file with cidr ranges, it expands them all and sends an icmp echo to each one
+if something answers back, we log it with the ttl, rtt, and timestamp
+writes everything to up.jsonl as json lines
+
+build:
+  gcc scanner.c -o scanner -pthread
+
+usage:
+  sudo ./scanner <ranges.txt> <timeout_ms> [max_pps]
+
+example:
+  sudo ./scanner ranges.txt 2000 5000
+
+the timeout is how long we wait for late replies after we finish sending
+pps is packets per second, defaults to 5000 if you dont specify
+*/
+
+
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
